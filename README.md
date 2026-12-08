@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-Four general-purpose skills for [Claude Code](https://claude.ai/code).
+General-purpose skills for [Claude Code](https://claude.ai/code).
 
 ## Skills
 
@@ -23,6 +23,11 @@ Builds a structured competitive analysis matrix. Finds 8–12 competitors, maps 
 Takes a call transcript and a proposal template, extracts everything the prospect said (pain, priorities, budget signals, objections, buying signals, key quotes), and fills the template into a ready-to-review first draft. 45-minute task down to 5 minutes. Works for any call type — sales, discovery, partnership, pilot discussion.
 
 **Trigger:** `/transcript-to-proposal` then paste transcript + template
+
+### `agent-evals`
+Design, build, and audit evals for AI agents, based on Anthropic's engineering guide *Demystifying evals for AI agents* (Jan 2026). Covers tasks/trials/graders vocabulary, code vs LLM vs human graders, capability vs regression suites, pass@k vs pass^k, per-agent-type patterns (coding, conversational, research, computer use), the 0→1 roadmap, and an audit checklist for suspicious scores.
+
+**Trigger:** `/agent-evals [agent or eval suite to build/review]`
 
 ## Installation
 
