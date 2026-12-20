@@ -257,6 +257,10 @@ Words in 8, 16 and 18 are copy problems too: run the page copy through the `stop
 
 **How to run the check:** take a full-page screenshot, count how many tells appear, and list them with their location (e.g. "hero: pill above headline, blurry glow, italic word"). Fix every unjustified one, then re-screenshot. Say the count in your hand-off ("AI-slop check: 0 tells" or "1 tell, kept on purpose: ...").
 
+## Security
+
+If the build has logins, forms that save data, payments, uploads or an AI chat, also follow the `app-security` skill before it ships.
+
 ## Iteration
 
 After the first version:

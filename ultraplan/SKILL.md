@@ -49,6 +49,8 @@ Each agent returns: ordered steps, per-step verify criterion, risks, and anythin
 
 ---
 
+> **Security:** for any app, site, API or AI feature, load the `app-security` skill and make each planning agent say which of its 15 attacks apply and how the plan defends them. The final plan gets a "Security" section.
+
 ## Phase 2 — Synthesise into one plan
 
 Reconcile the agents' output. Where they disagree, you arbitrate and say why. Produce a single plan:

@@ -83,3 +83,7 @@ When every batch is done and every verify passed:
    > Build complete and verified. Next is review: run `/ultrareview` (`/code-review ultra`) to deploy sub-agents over the branch. That command is user-triggered and billed — I can't launch it for you. When it returns findings, hand them back and I'll loop the fixes through `/goal`.
 
 If the loop stopped early (gate or cap), say so plainly — what's done, what's blocking, exactly what you need from the user to resume.
+
+## Security (always)
+
+When the plan builds anything with users, data, payments, uploads, webhooks, admin pages, API keys or AI calls, follow the `app-security` skill: write each defence in the same batch as the feature, and run that attack's test before marking the batch done.

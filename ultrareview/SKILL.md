@@ -28,6 +28,10 @@ State plainly at the start which one is running so the user is never misled into
 
 If the working tree has unrelated uncommitted changes, a raw `git diff HEAD` reviews all of it. When the intent is to review one specific piece of work, isolate that delta first (e.g. diff against an archived pre-change snapshot) and say so — don't silently review the whole pile.
 
+## Security pass (always)
+
+Alongside the correctness review, run the `app-security` audit over the app and include its 15-line PASS/FIXED/N/A/OPEN table in the report. Any OPEN item ranks as a top finding.
+
 ## After findings
 
 Report the ranked findings. For any confirmed bug, offer to loop the fix back through `/goal` (or apply it inline if small). Do not auto-commit — that stays gated on the operator.
