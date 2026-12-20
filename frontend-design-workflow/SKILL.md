@@ -1,6 +1,6 @@
 ---
 name: frontend-design-workflow
-description: "End-to-end workflow for creating production-quality frontend designs using wireframes, brainstorming, and the frontend-design plugin. Use this skill when the user wants to build a polished UI, website, landing page, web app, or component and wants a structured design process rather than jumping straight to code. Triggers when user mentions 'design workflow', 'wireframe to code', 'design process', 'UI design pipeline', 'frontend brainstorm', or when they want to go from idea → wireframe → design plan → production code. Also use when the user has a wireframe or mockup and wants to turn it into high-quality code, or when they want to improve the visual quality of an existing frontend."
+description: "End-to-end workflow for creating production-quality frontend designs using wireframes, brainstorming, and the frontend-design plugin. Use this skill when the user wants to build a polished UI, website, landing page, web app, or component and wants a structured design process rather than jumping straight to code. Triggers when user mentions 'design workflow', 'wireframe to code', 'design process', 'UI design pipeline', 'frontend brainstorm', or when they want to go from idea → wireframe → design plan → production code. Also use when the user has a wireframe or mockup and wants to turn it into high-quality code, or when they want to improve the visual quality of an existing frontend. Also use it to check a design for AI-slop tells ('does this look AI-made', 'slop check', 'make it look less AI')."
 ---
 
 # Frontend Design Workflow
@@ -223,13 +223,45 @@ Provide the design plan and wireframe, then ask Claude to generate the code. Inc
 - Make it responsive
 - The design should be distinctive — avoid anything that looks AI-generated
 - Pay meticulous attention to spacing, typography, and visual details
-- Include real content (not lorem ipsum) where possible"
+- Include real content (not lorem ipsum) where possible
+- Pass the AI-Slop Check below: none of the 20 tells unless deliberately chosen"
+
+## AI-Slop Check (run before showing anything)
+
+None of these is bad on its own, but when several pile up, a design reads as AI-made at a glance. Check every build against this list before it ships. **Rule: zero by default. Allow at most two, and only when you chose each one on purpose for this brand and can say why.**
+
+| # | Tell | Do this instead |
+|---|---|---|
+| 1 | Arrows on every button (→, ↗) | Plain labels; keep an arrow for at most one primary action that actually goes somewhere |
+| 2 | Little dots between words (Fast · Simple · Secure) | Write a sentence, or a real list |
+| 3 | Eyebrow labels above every heading | One eyebrow on the whole page at most, and only if it adds information |
+| 4 | Cream / beige backgrounds | Pick the background from the brand: true white, a real brand tint, dark, or photography |
+| 5 | One italic (or serif-swapped) word in the headline | Set the headline in one style; get emphasis from size, weight or layout |
+| 6 | Sparkle / ✨ icons | No AI glyphs, ever, unless the product is literally an AI feature and the brand asks for it |
+| 7 | Everything in a card | Let content sit on the page; use cards only for things that are truly separate, clickable objects |
+| 8 | The word "quiet" (quiet luxury, quietly powerful) | Say the specific quality |
+| 9 | Numbered sections (01 / 02 / 03) | Number only real sequences (steps, a process); otherwise use headings |
+| 10 | Pulsing green "live" / status dots | Show status only for something that actually has a live status |
+| 11 | Blurry glow / gradient blob behind the hero | Use a real image, product, illustration or a solid field |
+| 12 | Instrument Serif (and the usual AI pairings it rides with) | Choose fonts for the brand; avoid the current default AI picks (Instrument Serif, Inter, Geist + serif italic) |
+| 13 | Coloured left borders on cards and callouts | Use spacing, a heading or a background change |
+| 14 | Three icon cards in a row (icon, title, two lines) | Vary the layout: one big feature plus a list, a comparison, a photo-led row, a table |
+| 15 | Pills / badges above the headline ("New", "Now in beta") | Only for genuine news, and never as decoration |
+| 16 | The word "real" (real results, real people, built for real teams) | Delete it, or be specific |
+| 17 | Made-up stats (10x faster, 98% satisfaction, 500+ clients) | Use only numbers the client has given you and can back up. If there are none, show no stats |
+| 18 | Two-word sentences. Like this. For drama. | Write full sentences with a subject and a verb |
+| 19 | Every section fading/sliding in on scroll | Animate one or two things that matter; the rest just appears |
+| 20 | Dithering / grain / halftone overlays as decoration | Only when it is the brand's actual visual language |
+
+Words in 8, 16 and 18 are copy problems too: run the page copy through the `stop-slot` skill as well.
+
+**How to run the check:** take a full-page screenshot, count how many tells appear, and list them with their location (e.g. "hero: pill above headline, blurry glow, italic word"). Fix every unjustified one, then re-screenshot. Say the count in your hand-off ("AI-slop check: 0 tells" or "1 tell, kept on purpose: ...").
 
 ## Iteration
 
 After the first version:
 
-1. **Review** — Does it match the design plan? Is it memorable?
+1. **Review** — Does it match the design plan? Is it memorable? Does it pass the AI-Slop Check?
 2. **Screenshot** — Take a screenshot and evaluate objectively
 3. **Refine** — Identify specific elements to improve
 4. **Regenerate** — Feed refinements back into the process
@@ -262,3 +294,4 @@ NOT recommended for: full pages, multi-section layouts, complex dashboards.
 - **Animating everything** → overwhelming, no focal point
 - **Ignoring mobile** → always design mobile-first or at least responsive
 - **Using stock patterns** → purple gradients on white, card grids with rounded corners, blue CTAs
+- **Stacking AI-slop tells** → see the AI-Slop Check: any pile-up of them reads as AI-made
