@@ -1,6 +1,6 @@
 ---
 name: frontend-design-workflow
-description: "End-to-end workflow for creating production-quality frontend designs using wireframes, brainstorming, and the frontend-design plugin. Use this skill when the user wants to build a polished UI, website, landing page, web app, or component and wants a structured design process rather than jumping straight to code. Triggers when user mentions 'design workflow', 'wireframe to code', 'design process', 'UI design pipeline', 'frontend brainstorm', or when they want to go from idea → wireframe → design plan → production code. Also use when the user has a wireframe or mockup and wants to turn it into high-quality code, or when they want to improve the visual quality of an existing frontend. Also use it to check a design for AI-slop tells ('does this look AI-made', 'slop check', 'make it look less AI')."
+description: "End-to-end workflow for creating production-quality frontend designs using wireframes, brainstorming, and the frontend-design plugin. Use this skill when the user wants to build a polished UI, website, landing page, web app, or component and wants a structured design process rather than jumping straight to code. Triggers when user mentions 'design workflow', 'wireframe to code', 'design process', 'UI design pipeline', 'frontend brainstorm', or when they want to go from idea → wireframe → design plan → production code. Also use when the user has a wireframe or mockup and wants to turn it into high-quality code, or when they want to improve the visual quality of an existing frontend. Also covers the SEO basics every site needs (search-phrase page titles, compressed images, internal links). Also use it to check a design for AI-slop tells ('does this look AI-made', 'slop check', 'make it look less AI')."
 ---
 
 # Frontend Design Workflow
@@ -228,7 +228,7 @@ Provide the design plan and wireframe, then ask Claude to generate the code. Inc
 
 ## AI-Slop Check (run before showing anything)
 
-None of these is bad on its own, but when several pile up, a design reads as AI-made at a glance. Check every build against this list before it ships. **Rule: zero by default. Allow at most two, and only when you chose each one on purpose for this brand and can say why.**
+None of these is bad on its own, but when several pile up, a design reads as AI-made at a glance. Check every build against this list (and the UX tells below it for apps) before it ships. **Rule: zero by default. Allow at most two, and only when you chose each one on purpose for this brand and can say why.**
 
 | # | Tell | Do this instead |
 |---|---|---|
@@ -253,9 +253,31 @@ None of these is bad on its own, but when several pile up, a design reads as AI-
 | 19 | Every section fading/sliding in on scroll | Animate one or two things that matter; the rest just appears |
 | 20 | Dithering / grain / halftone overlays as decoration | Only when it is the brand's actual visual language |
 
+### UX tells (apps, dashboards, forms)
+
+The same check for product screens. These make an interface feel AI-built even when it looks polished:
+
+| # | Tell | Do this instead |
+|---|---|---|
+| 21 | Everything dumped on one screen and labelled | Progressive disclosure: show what's needed for this step; put advanced options behind "More options" or a later step |
+| 22 | Everything competes for attention (animations, badges, colours, cards all shouting) | One primary action per screen, visually dominant; everything else quieter. If you squint, the next step should be obvious |
+| 23 | The form mirrors the code (every backend parameter is an input: model, temperature, IDs, flags) | Be opinionated: ask only what the user must decide (usually 1–2 fields). Prefill the rest with smart defaults or infer them from context, and keep them editable under "Advanced" |
+
+Quick test: count the inputs and buttons on the main screen, then ask "which of these does a first-time user actually need?" Hide or default the rest.
+
 Words in 8, 16 and 18 are copy problems too: run the page copy through the `stop-slot` skill as well.
 
 **How to run the check:** take a full-page screenshot, count how many tells appear, and list them with their location (e.g. "hero: pill above headline, blurry glow, italic word"). Fix every unjustified one, then re-screenshot. Say the count in your hand-off ("AI-slop check: 0 tells" or "1 tell, kept on purpose: ...").
+
+## SEO Basics (every website build)
+
+Three things that help a new site rank, checked before handover:
+
+1. **Page titles are search phrases, not labels.** Nobody searches "Home" or "Our Services". Each page's `<title>` (and H1) is what a customer would type: "Freight forwarder in Felixstowe | Tarnwell", "Helical pile foundations UK | Offsite Bases". One main phrase per page, no two pages with the same title, about 50–60 characters.
+2. **Compress every image before it ships.** Run images through TinyPNG/Squoosh, or convert to WebP/AVIF at the size they're shown (a 4000px photo in a 600px slot is wasted load time). Give each image `width`/`height` and `loading="lazy"` below the fold. Target: no image over ~200 KB, and the hero under ~150 KB.
+3. **Link your pages to each other in the copy, not just the nav.** Reviews link to pricing or contact, services link to related case studies, blog posts link to the service they're about. Use descriptive link text ("see our ocean freight rates"), not "click here". Every page should be reachable from at least one other page's body text.
+
+For a full technical audit (sitemap, canonicals, schema, Core Web Vitals), use the SEO audit skill if installed.
 
 ## Security
 
