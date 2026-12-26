@@ -30,7 +30,7 @@ If the working tree has unrelated uncommitted changes, a raw `git diff HEAD` rev
 
 ## Security pass (always)
 
-Alongside the correctness review, run the `app-security` audit over the app and include its 15-line PASS/FIXED/N/A/OPEN table in the report. Any OPEN item ranks as a top finding.
+Alongside the correctness review, run the `app-security` audit over the app and include its 16-line PASS/FIXED/N/A/OPEN table in the report. Any OPEN item ranks as a top finding.
 
 ## After findings
 

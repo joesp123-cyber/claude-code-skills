@@ -1,6 +1,6 @@
 ---
 name: app-security
-description: "Security rules and audit for any app, site, API or AI feature built with Claude Code. ALWAYS use this skill when building, planning, extending or reviewing an app: anything with users, logins, a database, payments, file uploads, webhooks, an admin area, API keys or an AI chatbot. Also triggers on 'security check', 'audit my app', 'is this secure', 'can this be hacked', 'vibe coded app', 'before I launch'. Covers 15 common ways AI-built apps get broken (XSS, IDOR, open /admin, leaked keys, prompt injection, role escalation, client-side prices, forged webhooks, coupon replay, negative quantities, brute-forced codes, open Supabase tables, secrets in git, unsafe uploads, AI bill spam)."
+description: "Security rules and audit for any app, site, API or AI feature built with Claude Code. ALWAYS use this skill when building, planning, extending or reviewing an app: anything with users, logins, a database, payments, file uploads, webhooks, an admin area, API keys or an AI chatbot. Also triggers on 'security check', 'audit my app', 'is this secure', 'can this be hacked', 'vibe coded app', 'before I launch'. Covers 16 common ways AI-built apps get broken (XSS, IDOR, open /admin, leaked keys, prompt injection, role escalation, client-side prices, forged webhooks, coupon replay, negative quantities, brute-forced codes, open Supabase tables, secrets in git, unsafe uploads, AI bill spam, SQL injection)."
 ---
 
 # App Security
@@ -9,13 +9,13 @@ AI-written apps tend to trust the browser. Every rule below comes from one idea:
 
 ## When to run this
 
-- **While planning** (ultraplan): list which of the 15 apply, and put the defence in the plan.
+- **While planning** (ultraplan): list which of the 16 apply, and put the defence in the plan.
 - **While building** (goal): write the defence in the same batch as the feature. Never "add security later".
 - **Before shipping** (ultrareview, or "audit my app"): run the audit below and report every item as PASS, FIXED, N/A or OPEN.
 
 Never ship with an OPEN item without telling the user in plain words what an attacker could do.
 
-## The 15 attacks and the defence for each
+## The 16 attacks and the defence for each
 
 | # | Attack | Defence (server-side, always) | How to test it |
 |---|---|---|---|
@@ -34,12 +34,12 @@ Never ship with an OPEN item without telling the user in plain words what an att
 | 13 | **Find your env variables in git** | `.env*` in `.gitignore` before the first commit. Commit only `.env.example`. Scan history (`gitleaks` or `git log -p | grep -i key`). If a secret was ever pushed, rotate it: deleting the file does not remove it from history. Never put secrets in `NEXT_PUBLIC_`/`VITE_` variables. | `git log --all -p | grep -iE "sk-|secret|password|service_role"` and check the repo is not public by mistake. |
 | 14 | **Upload something that isn't a picture** | Check the real file type from its bytes (magic numbers), not the extension or browser MIME. Limit size. Re-encode images server-side. Store uploads outside the web root or in object storage with random names, served with `Content-Disposition` and no execute. Block SVG/HTML unless sanitised. | Upload `shell.php.jpg`, an HTML file renamed `.png`, an SVG with a script, and a 500 MB file. |
 | 15 | **Spam your AI chatbot and run up your bill** | Auth or captcha in front of AI endpoints, rate limits per user and IP, max input length, max output tokens, a daily per-user cap, and a hard spending limit/alert at the provider. | Loop 200 requests at the chat endpoint, logged out and logged in. Expect 429 and a cap. |
+| 16 | **Type code into the search box** (SQL injection) | Send user input to the database separately from the query: bound parameters (`$1`, `?`, `:name`) or the ORM's own filters. Never paste input into SQL with f-strings, `+` or template literals. Table names, column names and sort order cannot be bound, so pick them from a fixed list. The same hole exists in filter strings (Supabase ``.or(`name.ilike.%${q}%`)``) and in database functions that `EXECUTE` text they were given. Validate length and type as well, but do not rely on stripping quotes or keywords: attackers get round it, and it mangles real names like O'Brien. | Put `'`, `' OR '1'='1`, `'; SELECT pg_sleep(5)--` and `' UNION SELECT NULL--` into every search box, filter, URL ID and header that reaches the database. Expect no 500, no extra rows and no delay. Try a NUL byte (`%00`) too: Postgres text cannot hold one, so an unchecked one crashes the request. Save a record called `O'Brien'); DROP TABLE x;--` and check it reads back exactly. |
 
 ## Also always
 
 - HTTPS only; cookies `HttpOnly`, `Secure`, `SameSite=Lax` or stricter.
 - Errors to users are generic; stack traces and SQL go to logs only. Never log passwords, tokens or full card data.
-- Parameterised queries / ORM only. No string-built SQL.
 - Dependencies: run `npm audit` / `pip-audit`, and don't add packages the task doesn't need.
 - CORS: list your own origins only, never `*` with credentials.
 
@@ -51,9 +51,10 @@ App security audit: <app name>, <date>
  2 IDOR .............. FIXED  (orders API now filters by owner_id)
  ...
 15 AI bill spam ...... OPEN   (no rate limit on /api/chat: anyone could cost you £££)
-Result: 13 PASS/FIXED, 1 N/A, 1 OPEN
+16 SQL injection ..... PASS   (all queries parameterised, payloads tried on search and IDs)
+Result: 14 PASS/FIXED, 1 N/A, 1 OPEN
 ```
 
 Fix what you can in the same session, show the diff, and re-run the tests above. Anything that needs the user (rotating a leaked key, turning on RLS in the Supabase dashboard, setting a provider spend cap) goes in a short checklist at the end.
 
-Source: the 15 attacks are from a reel "How I can hack your vibe-coded app in 22 seconds"; defences and tests are standard practice (OWASP Top 10 / ASVS).
+Source: attacks 1 to 15 are from a reel "How I can hack your vibe-coded app in 22 seconds", and 16 is from a second reel on SQL injection (its advice to strip code-like characters is left out on purpose, see 16); defences and tests are standard practice (OWASP Top 10 / ASVS).

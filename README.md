@@ -25,7 +25,7 @@ Takes a call transcript and a proposal template, extracts everything the prospec
 **Trigger:** `/transcript-to-proposal` then paste transcript + template
 
 ### `app-security`
-Security rules and a 15-point audit for anything built with Claude Code: XSS, IDOR, open /admin, leaked API keys, prompt injection, admin-at-signup, client-side prices, fake webhooks, coupon replay, negative quantities, brute-forced codes, open Supabase tables, secrets in git, unsafe uploads and AI bill spam. Wired into ultraplan, goal, ultrareview and frontend-design-workflow so it runs on every build.
+Security rules and a 16-point audit for anything built with Claude Code: XSS, IDOR, open /admin, leaked API keys, prompt injection, admin-at-signup, client-side prices, fake webhooks, coupon replay, negative quantities, brute-forced codes, open Supabase tables, secrets in git, unsafe uploads, AI bill spam and SQL injection. Wired into ultraplan, goal, ultrareview and frontend-design-workflow so it runs on every build.
 
 **Trigger:** automatic when building an app, or `/app-security` for an audit
 
